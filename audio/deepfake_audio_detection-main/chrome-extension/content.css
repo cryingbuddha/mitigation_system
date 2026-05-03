@@ -1,0 +1,19 @@
+/* Content script styles for deepfake overlay */
+.deepfake-overlay {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.deepfake-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.deepfake-icon {
+    font-size: 14px;
+}
+
+.deepfake-text {
+    font-size: 12px;
+}

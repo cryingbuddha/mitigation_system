@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detector</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>� Deepfake Detector</h1>
+            <p>Detect AI-generated deepfake audio using Wav2Vec2</p>
+        </header>
+
+        <div class="status" id="status">
+            <span id="status-icon">⚠️</span>
+            <span id="status-text">Checking server...</span>
+        </div>
+
+        <div class="auto-detect-section">
+            <label for="auto-detect-toggle">
+                <input type="checkbox" id="auto-detect-toggle">
+                Enable automatic detection on web audio
+            </label>
+        </div>
+
+        <div class="upload-section">
+            <label for="audio-input" class="file-label">
+                <input 
+                    type="file" 
+                    id="audio-input" 
+                    accept="audio/wav,audio/mp3,audio/flac,audio/ogg,audio/m4a" 
+                    style="display:none"
+                >
+                <div class="upload-box">
+                    <span class="upload-icon">🎵</span>
+                    <p>Click to upload audio</p>
+                    <small>WAV, MP3, FLAC, OGG, M4A supported</small>
+                </div>
+            </label>
+        </div>
+
+        <div id="file-name" class="file-name" style="display:none">
+            <strong>Selected:</strong> <span id="selected-file"></span>
+        </div>
+
+        <button id="analyze-btn" class="analyze-btn" disabled>Analyze Audio</button>
+
+        <div id="loading" class="loading" style="display:none">
+            <div class="spinner"></div>
+            <p>Processing audio...</p>
+        </div>
+
+        <div id="result" class="result" style="display:none">
+            <div class="result-card">
+                <h3>Analysis Result</h3>
+                <div class="probability-meter">
+                    <div class="meter-bar">
+                        <div id="meter-fill" class="meter-fill"></div>
+                    </div>
+                    <p>Deepfake Probability: <strong id="probability-text">0%</strong></p>
+                </div>
+                <div class="result-label" id="result-label">Analyzing...</div>
+                <small id="confidence">Confidence: --</small>
+            </div>
+        </div>
+
+        <div id="error" class="error" style="display:none">
+            <p id="error-message"></p>
+            <button id="error-close" class="close-btn">Close</button>
+        </div>
+
+        <footer>
+            <p>Backend: <input type="text" id="server-url" value="http://localhost:8000" class="server-input"></p>
+            <button id="test-server" class="test-btn">Test Connection</button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ai-media-detector-extension",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Browser extension that detects AI-generated media using C2PA, ML model, and heuristic analysis.",
+  "scripts": {
+    "setup": "node scripts/setup-vendors.mjs",
+    "setup:all": "npm run setup",
+    "build:packages": "node scripts/build-browser-packages.js"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.21.0"
+  },
+  "devDependencies": {}
+}

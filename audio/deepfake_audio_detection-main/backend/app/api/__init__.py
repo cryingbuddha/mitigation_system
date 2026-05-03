@@ -1,0 +1,11 @@
+"""
+API Module
+==========
+
+Contains REST and WebSocket endpoints for the deepfake detection API.
+"""
+
+from .routes import router as api_router
+from .websocket import router as ws_router
+
+__all__ = ["api_router", "ws_router"]

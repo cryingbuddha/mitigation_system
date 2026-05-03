@@ -1,0 +1,31 @@
+# Core Backend
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pydantic-settings
+python-dotenv
+websockets
+
+# Machine Learning & Data
+torch
+torchaudio
+transformers
+scikit-learn
+pandas
+numpy
+scipy
+joblib
+pillow
+
+# Text Analysis
+nltk
+beautifulsoup4
+requests
+flask
+flask-cors
+
+# Audio
+soundfile
+librosa
+structlog

@@ -1,0 +1,90 @@
+# =============================================================================
+# Docker Compose for Deepfake Voice Detection System
+# =============================================================================
+# Usage:
+#   Development:  docker-compose up
+#   Production:   docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+#   Build:        docker-compose build
+#   Logs:         docker-compose logs -f backend
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Backend API Service
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: development  # Use 'production' for prod builds
+    container_name: deepfake-detector-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source for hot-reload during development
+      - ./backend/app:/app/app:ro
+      # Mount models directory
+      - ./models:/app/models:ro
+      # Mount logs
+      - ./logs:/app/logs
+    environment:
+      - MODEL_PATH=/app/models/deepfake_detector.pt
+      - LOG_LEVEL=INFO
+      - DEVICE=cpu
+      - MAX_AUDIO_SIZE_MB=10
+      - CHUNK_DURATION_S=2.5
+      - CHUNK_OVERLAP_S=0.5
+      - SAMPLE_RATE=16000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # Frontend Web Service
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: deepfake-detector-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    
+  # ---------------------------------------------------------------------------
+  # Nginx Reverse Proxy (Production)
+  # ---------------------------------------------------------------------------
+  # Uncomment for production deployment with SSL
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: deepfake-detector-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./nginx/ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - backend
+  #     - frontend
+  #   restart: unless-stopped
+
+# -----------------------------------------------------------------------------
+# Named Volumes for Persistence
+# -----------------------------------------------------------------------------
+volumes:
+  logs:
+    driver: local
+
+# -----------------------------------------------------------------------------
+# Networks
+# -----------------------------------------------------------------------------
+networks:
+  default:
+    name: deepfake-detector-network

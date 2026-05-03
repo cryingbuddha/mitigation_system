@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard - AI Phishing Detector",
+  "version": "1.0",
+  "description": "Scan emails for phishing threats using AI and get a risk percentage.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PhishGuard"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost:5000/*"
+  ]
+}

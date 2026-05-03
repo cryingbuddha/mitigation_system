@@ -1,0 +1,140 @@
+# =============================================================================
+# YAML Configuration for Deepfake Voice Detection
+# =============================================================================
+# This file defines the complete system configuration
+# Environment variables override these settings
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Model Configuration
+# -----------------------------------------------------------------------------
+model:
+  # Base Wav2Vec2 model from HuggingFace
+  backbone: "facebook/wav2vec2-base"
+  
+  # Classifier architecture
+  classifier:
+    hidden_dim: 256
+    dropout: 0.3
+    use_attention: true
+  
+  # Checkpoint path
+  checkpoint: "./models/deepfake_detector.pt"
+  
+  # Device selection: "cpu", "cuda", or "auto"
+  device: "auto"
+
+# -----------------------------------------------------------------------------
+# Audio Processing
+# -----------------------------------------------------------------------------
+audio:
+  # Sample rate (Hz) - MUST match training
+  sample_rate: 16000
+  
+  # Mono audio (required for Wav2Vec2)
+  channels: 1
+  
+  # Chunk configuration for streaming
+  chunk:
+    duration_seconds: 2.5
+    overlap_seconds: 0.5
+  
+  # Maximum file size (MB)
+  max_size_mb: 10
+  
+  # Supported formats
+  formats:
+    - wav
+    - mp3
+    - flac
+    - ogg
+    - m4a
+
+# -----------------------------------------------------------------------------
+# Detection Pipeline
+# -----------------------------------------------------------------------------
+detection:
+  # Classification threshold
+  threshold: 0.5
+  
+  # Hysteresis for stable predictions
+  hysteresis_margin: 0.1
+  
+  # EMA smoothing factor
+  ema_alpha: 0.3
+  
+  # Minimum confidence for strong predictions
+  confidence_threshold: 0.2
+  
+  # Minimum chunks for reliable result
+  min_chunks_for_result: 3
+
+# -----------------------------------------------------------------------------
+# Server Configuration
+# -----------------------------------------------------------------------------
+server:
+  host: "0.0.0.0"
+  port: 8000
+  
+  # CORS settings
+  cors:
+    origins:
+      - "http://localhost:3000"
+      - "http://localhost:5173"
+    allow_credentials: true
+    
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
+    
+  # WebSocket settings
+  websocket:
+    max_connections: 100
+    max_connections_per_ip: 5
+    ping_interval: 30
+    ping_timeout: 10
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  format: "text"  # or "json" for structured logging
+  
+  # File logging (optional)
+  file:
+    enabled: false
+    path: "./logs/app.log"
+    max_size_mb: 10
+    backup_count: 5
+
+# -----------------------------------------------------------------------------
+# Training Configuration
+# -----------------------------------------------------------------------------
+training:
+  # Dataset
+  dataset:
+    name: "ASVspoof2019"
+    partition: "LA"
+    
+  # Hyperparameters
+  hyperparameters:
+    batch_size: 32
+    learning_rate: 0.0001
+    weight_decay: 0.01
+    num_epochs: 50
+    warmup_epochs: 5
+    
+  # Early stopping
+  early_stopping:
+    patience: 10
+    min_delta: 0.001
+    
+  # Data augmentation
+  augmentation:
+    enabled: true
+    noise_prob: 0.3
+    noise_snr_range: [10, 30]
+    speed_prob: 0.2
+    speed_range: [0.9, 1.1]

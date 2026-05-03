@@ -1,0 +1,53 @@
+# =============================================================================
+# Backend Dependencies for Deepfake Voice Detection
+# =============================================================================
+# Install with: pip install -r requirements.txt
+#
+# Note: PyTorch installation depends on your system. Visit https://pytorch.org
+# for the appropriate command for your CUDA version or CPU-only installation.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Core ML Framework
+# -----------------------------------------------------------------------------
+# PyTorch - Use appropriate version for your system
+# CPU: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+# CUDA 11.8: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# HuggingFace Transformers - For Wav2Vec2 model
+transformers>=4.30.0
+
+# -----------------------------------------------------------------------------
+# Web Framework
+# -----------------------------------------------------------------------------
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+python-multipart>=0.0.6
+websockets>=11.0.0
+
+# -----------------------------------------------------------------------------
+# Audio Processing
+# -----------------------------------------------------------------------------
+numpy>=1.24.0
+scipy>=1.10.0
+soundfile>=0.12.0  # For audio file I/O
+
+# -----------------------------------------------------------------------------
+# Configuration & Utilities
+# -----------------------------------------------------------------------------
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# -----------------------------------------------------------------------------
+# Logging & Monitoring
+# -----------------------------------------------------------------------------
+structlog>=23.1.0  # Optional: for structured logging
+
+# -----------------------------------------------------------------------------
+# Optional: For enhanced performance
+# -----------------------------------------------------------------------------
+# orjson>=3.9.0  # Fast JSON serialization
+# redis>=4.6.0   # For distributed session management

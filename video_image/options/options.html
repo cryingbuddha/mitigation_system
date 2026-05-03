@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Media Detector — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>AI Media Detector Settings</h1>
+    <p class="subtitle">Configure scanning behaviour and site policies.</p>
+
+    <section class="card">
+      <h2>General</h2>
+      <label class="toggle-row"><span>Enable extension globally</span>
+        <input id="enabled" type="checkbox"></label>
+      <label class="toggle-row"><span>Scan images</span>
+        <input id="scanImages" type="checkbox"></label>
+      <label class="toggle-row"><span>Scan videos</span>
+        <input id="scanVideos" type="checkbox"></label>
+      <label class="range-row"><span>Sensitivity threshold</span>
+        <div class="range-wrap">
+          <input id="sensitivity" type="range" min="30" max="95" step="5">
+          <span id="sensitivityValue" class="range-val">60%</span>
+        </div>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Site Policies</h2>
+      <div class="field-group">
+        <label for="siteBlocklist">Blocked sites (one per line)</label>
+        <textarea id="siteBlocklist" rows="3" placeholder="example.com&#10;*.ads.example.com"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="siteAllowlist">Allowed sites only (leave empty for all sites)</label>
+        <textarea id="siteAllowlist" rows="3" placeholder="Leave empty to scan all sites"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <label class="toggle-row"><span>Save detection history</span>
+        <input id="historyEnabled" type="checkbox"></label>
+      <label class="range-row"><span>History limit</span>
+        <div class="range-wrap">
+          <input id="historyLimit" type="range" min="20" max="500" step="10">
+          <span id="historyLimitValue" class="range-val">120</span>
+        </div>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" type="button" class="btn btn-primary">Save settings</button>
+      <p id="saveStatus" class="save-status"></p>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

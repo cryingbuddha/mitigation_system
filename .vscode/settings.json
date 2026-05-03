@@ -1,0 +1,10 @@
+{
+    "python.analysis.extraPaths": [
+        "./text",
+        "./audio/deepfake_audio_detection-main/backend"
+    ],
+    "python.autoComplete.extraPaths": [
+        "./text",
+        "./audio/deepfake_audio_detection-main/backend"
+    ]
+}

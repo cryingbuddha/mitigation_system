@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Media Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <h1>AI Media Detector</h1>
+    </div>
+    <span class="version">v0.3</span>
+  </header>
+
+  <section class="card">
+    <label class="toggle-row" for="globalToggle">
+      <span class="toggle-label">Enable scanning</span>
+      <input id="globalToggle" type="checkbox">
+    </label>
+    <p id="statusText" class="status-text">Loading...</p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Quick Check</h2>
+    <p class="card-desc">Upload an image or video to analyze locally.</p>
+    <button id="uploadMedia" type="button" class="btn btn-primary">
+      📁 Upload media to check
+    </button>
+    <input type="file" id="mediaUploadInput" accept="image/*,video/*" style="display:none;">
+    <div id="uploadResult" class="upload-result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Detection History</h2>
+    <div id="historyList" class="history-list">
+      <p class="muted">Loading...</p>
+    </div>
+    <div class="history-actions">
+      <button id="clearHistory" type="button" class="btn btn-ghost">Clear history</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <button id="openOptions" type="button" class="btn btn-ghost">⚙ Settings</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

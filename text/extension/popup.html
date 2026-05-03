@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <span class="shield-icon">🛡️</span>
+                <h1>PhishGuard <span class="badge">AI</span></h1>
+            </div>
+            <div id="apiStatus" class="status-dot offline" title="API Status"></div>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <label for="emailInput">Email Content</label>
+                <textarea id="emailInput" placeholder="Paste the email body here to analyze..."></textarea>
+            </div>
+
+            <button id="analyzeBtn">
+                <span id="btnText">Analyze Content</span>
+                <div id="loader" class="loader hidden"></div>
+            </button>
+
+            <div id="resultArea" class="result-area hidden">
+                <div class="result-header">
+                    <h2 id="resultLabel">Analysis Result</h2>
+                    <span id="resultIcon">✅</span>
+                </div>
+                
+                <div class="risk-container">
+                    <div class="risk-label">
+                        <span>Risk Percentage</span>
+                        <span id="riskScore">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="riskBar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <p id="resultDesc">This email appears to be safe.</p>
+            </div>
+            
+            <div id="errorArea" class="error-area hidden">
+                <p id="errorText">Error connecting to API.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by PhishGuard AI • Local v1.0</p>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

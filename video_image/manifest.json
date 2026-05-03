@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "AI Media Detector",
+  "description": "Detects AI-generated images and videos using C2PA provenance, ML model inference, and heuristic analysis.",
+  "version": "0.3.0",
+  "permissions": ["storage", "tabs", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Media Detector"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["vendor/*", "models/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
